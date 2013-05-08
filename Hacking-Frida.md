@@ -6,7 +6,7 @@ Frida has a rather complicated build system due to some design constraints:
 - **No runtime conflicts.** frida-agent, the shared library injected into target processes, must have all of its dependencies (GLib, Gee, etc.) linked in to avoid runtime conflicts with target applications that happen to use the same libraries. Because of this, these libraries are compiled as static libraries.
 - **No resource leaks.** frida-agent, the shared library injected into target processes, should not allocate any OS resources without releasing them when it is unloaded to avoid accumulating leaks in long-running processes. Because Frida is mostly written in C and makes use of the excellent GLib library, which unfortunately doesn't provide any way to clean up statically allocated resources, we had to patch that library to add support for this. Upstream doesn't consider this a valid use-case, so unfortunately we need to maintain our fork of this library. This means we can't make use of a system-wide GLib on Linux systems, which consequently makes the prebuilt SDK much larger.
 
-Frida's build system tries to keep you sane by making use of a prebuilt toolchain and SDK for each environment. This is what's used in the steps outlined below.
+Frida's build system tries to keep you sane by making use of a prebuilt toolchain and SDK for each platform. This is what's used in the steps outlined below.
 
 ### Linux
 
@@ -48,3 +48,28 @@ Frida's build system tries to keep you sane by making use of a prebuilt toolchai
     $ git submodule update
 ```
 - Open `frida.sln` and build it.
+
+
+## Building the toolchain and SDK
+
+This should not be necessary unless you're porting Frida to a new platform. The following steps assume you have the OS-specific prerequisites mentioned above.
+
+### UNIX
+
+- Make sure that your system has the following goodies:
+```bash
+    $ sudo apt-get install build-essential gcc git sudo flex bison libglib2.0-dev
+```
+- Clone the `frida-ci` repository and build away:
+```bash
+    $ git clone git@github.com:frida/frida-ci.git
+    $ mkdir tmp
+    $ cd tmp
+    $ ../frida-ci/create-toolchain-and-sdk.sh
+```
+- Transfer the resulting toolchain and SDK to a web server somewhere:
+```bash
+    $ scp build/toolchain*.tar.bz2 your@own.server:
+    $ echo build/sdk-linux*.tar.bz2 your@own.server:
+```
+- Now you can clone `frida-build-env` like above and adjust the URLs in `setup-env.sh` (look for `download_command`) before running `make`.
