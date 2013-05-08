@@ -78,7 +78,7 @@ This should not be necessary unless you're porting Frida to a new platform. The 
 
 - Prepare your system
   - Make sure that Visual Studio 2010 is installed.
-  - Install [hsbuild-0.2.msi](http://launchpad.net/hsbuild/trunk/0.2/+download/hsbuild-0.2.msi). You also need [Git](http://msysgit.github.com/) and [Perl](http://www.activestate.com/activeperl/) installed (`perl` should be in your PATH).
+  - Install [hsbuild-0.2.msi](http://launchpad.net/hsbuild/trunk/0.2/+download/hsbuild-0.2.msi). You also need [Git](http://msysgit.github.com/) and [Perl](http://www.activestate.com/activeperl/) installed (`perl` should be in your PATH). For packaging you will also need [7-Zip](http://www.7-zip.org/) to be in your PATH.
   - Ensure that your Git configuration at C:\Program Files (x86)\Git\etc\gitconfig (or similar) has the following in its "core" section:
 ```
 autoCRLF = false
@@ -92,15 +92,20 @@ autoCRLF = false
   - Open `hsbuild\hsbuild.sln` and build it in `Release` configuration (with Platform set to `x86`).
   - As Administrator, run `deploy.bat`, which will update the system-wide HSBuild installation.
   - Download [Frida.props](http://dl.dropbox.com/u/169648/frida/Frida.props) and put it alongside HSBuild's .targets/.props files, typically something like `C:\Program Files (x86)\MSBuild\HSBuild`.
-
 - Build it
   - Download [frida.modules](http://dl.dropbox.com/u/169648/frida/frida.modules) and put it in a (preferably) empty directory somewhere.
   - Open `cmd.exe` and navigate to that directory.
   - Start the build process:
 ```bash
     $ set FRIDAMODULES=glib libgee json-glib vala
-    $ hsbuild build -p x86_64 -c Debug -v %FRIDAMODULES% || exit 1
-    $ hsbuild build -p x86_64 -c Release -v %FRIDAMODULES% || exit 1
-    $ hsbuild build -p x86 -c Debug -v %FRIDAMODULES% || exit 1
-    $ hsbuild build -p x86 -c Release -v %FRIDAMODULES% || exit 1
+    $ hsbuild build -p x86_64 -c Debug -v %FRIDAMODULES%
+    $ hsbuild build -p x86_64 -c Release -v %FRIDAMODULES%
+    $ hsbuild build -p x86 -c Debug -v %FRIDAMODULES%
+    $ hsbuild build -p x86 -c Release -v %FRIDAMODULES%
+```
+- Package it
+  - Download [makedist.py](https://dl.dropboxusercontent.com/u/169648/frida/makedist.py) and put it next to `frida.modules`.
+  - Run makedist.py:
+```bash
+    $ makedist.py
 ```
