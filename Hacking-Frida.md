@@ -73,3 +73,34 @@ This should not be necessary unless you're porting Frida to a new platform. The 
     $ echo build/sdk-linux*.tar.bz2 your@own.server:
 ```
 - Now you can clone `frida-build-env` like above and adjust the URLs in `setup-env.sh` (look for `download_command`) before running `make`.
+
+### Windows
+
+- Prepare your system
+  - Make sure that Visual Studio 2010 is installed.
+  - Install [hsbuild-0.2.msi](http://launchpad.net/hsbuild/trunk/0.2/+download/hsbuild-0.2.msi). You also need [Git](http://msysgit.github.com/) and [Perl](http://www.activestate.com/activeperl/) installed (`perl` should be in your PATH).
+  - Ensure that your Git configuration at C:\Program Files (x86)\Git\etc\gitconfig (or similar) has the following in its "core" section:
+```
+autoCRLF = false
+```
+  - Also ensure that your environment does not have a CC environment variable defined (might have happened if you installed `msys` or `cygwin`).
+  - Use bazaar to check out our slightly modified HSBuild:
+```bash
+    $ bzr branch lp:~oleavr/hsbuild/tweaks hsbuild
+```
+  - Open `msbuild\tasks\HSBuildTasks.sln` and build it in `Release` configuration.
+  - Open `hsbuild\hsbuild.sln` and build it in `Release` configuration (with Platform set to `x86`).
+  - As Administrator, run `deploy.bat`, which will update the system-wide HSBuild installation.
+  - Download [Frida.props](http://dl.dropbox.com/u/169648/frida/Frida.props) and put it alongside HSBuild's .targets/.props files, typically something like `C:\Program Files (x86)\MSBuild\HSBuild`.
+
+- Build it
+  - Download [frida.modules](http://dl.dropbox.com/u/169648/frida/frida.modules) and put it in a (preferably) empty directory somewhere.
+  - Open `cmd.exe` and navigate to that directory.
+  - Start the build process:
+```bash
+    $ set FRIDAMODULES=glib libgee json-glib vala
+    $ hsbuild build -p x86_64 -c Debug -v %FRIDAMODULES% || exit 1
+    $ hsbuild build -p x86_64 -c Release -v %FRIDAMODULES% || exit 1
+    $ hsbuild build -p x86 -c Debug -v %FRIDAMODULES% || exit 1
+    $ hsbuild build -p x86 -c Release -v %FRIDAMODULES% || exit 1
+```
