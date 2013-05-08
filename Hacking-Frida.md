@@ -9,30 +9,38 @@ Frida has a rather complicated build system due to some design constraints:
 ### Linux
 
 - Make sure you have a compiler:
-    $ apt-get install build-essential
+```bash
+    $ sudo apt-get install build-essential
+```
 - Clone `frida-build-env` and build it:
+```bash
     $ git clone git://github.com/frida/frida-build-env.git
     $ cd frida-build-env
     $ make
+```
 
 ### Mac
 
-- Ensure that the latest Xcode (with command-line tools) is installed.
+- Make sure that the latest `Xcode` (with `command-line tools`) is installed.
 - Clone `frida-build-env` and build it:
+```bash
     $ git clone git://github.com/frida/frida-build-env.git
     $ cd frida-build-env
     $ make
+```
 
 ### Windows
 
-- Ensure you have:
+- Make sure you have:
   - A 64-bit version of Windows (32-bit will work but may require some fiddling)
   - Visual Studio 2010
   - [Git](http://msysgit.github.com/)
   - [Python 2.7](http://python.org/). You want both the 32- and the 64-bit version, with the 32-bit version installed in `C:\Program Files (x86)` and 64-bit one installed in `C:\Program Files`.
 - Clone `frida-build-env`:
+```bash
     $ git clone git://github.com/frida/frida-build-env.git
     $ cd frida-build-env
     $ git submodule init
     $ git submodule update
-- Open frida.sln and build it.
+```
+- Open `frida.sln` and build it.
