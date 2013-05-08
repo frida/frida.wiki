@@ -54,7 +54,7 @@ Frida's build system tries to keep you sane by making use of a prebuilt toolchai
 
 This should not be necessary unless you're porting Frida to a new platform. The following steps assume you have the OS-specific prerequisites mentioned above.
 
-### UNIX
+### Linux and Mac
 
 - Make sure that your system has the following goodies:
 ```bash
