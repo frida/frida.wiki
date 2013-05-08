@@ -5,3 +5,34 @@ Frida has a rather complicated build system due to some design constraints:
 - No moving parts. The final binary must be self-contained/portable. Some of Frida's run-time components, like frida-fruitjector-helper, frida-agent, etc. will at some point need to be present on the filesystem. These binaries are serialized and linked into the Frida library (for example _frida.so in the case of frida-python), which means it's portable without relying on external moving parts. At runtime these are written out to a temporary directory and later cleaned up.
 - No runtime conflicts. frida-agent, the shared library injected into target processes, must have all of its dependencies (GLib, Gee, etc.) linked in to avoid runtime conflicts with target applications that happen to use the same libraries. Because of this, these libraries are compiled as static libraries.
 - No resource leaks. frida-agent, the shared library injected into target processes, should not allocate any OS resources without releasing them when it is unloaded to avoid accumulating leaks in long-running processes. Because Frida is mostly written in C and makes use of the excellent GLib library, which unfortunately doesn't provide any way to clean up statically allocated resources, we had to patch that library to add support for this. Upstream doesn't consider this a valid use-case, so unfortunately we need to maintain our fork of this library. This means we can't make use of a system-wide GLib on Linux systems, which consequently makes the prebuilt SDK much larger.
+
+### Linux
+
+- Make sure you have a compiler:
+    $ apt-get install build-essential
+- Clone `frida-build-env` and build it:
+    $ git clone git://github.com/frida/frida-build-env.git
+    $ cd frida-build-env
+    $ make
+
+### Mac
+
+- Ensure that the latest Xcode (with command-line tools) is installed.
+- Clone `frida-build-env` and build it:
+    $ git clone git://github.com/frida/frida-build-env.git
+    $ cd frida-build-env
+    $ make
+
+### Windows
+
+- Ensure you have:
+  - A 64-bit version of Windows (32-bit will work but may require some fiddling)
+  - Visual Studio 2010
+  - [Git](http://msysgit.github.com/)
+  - [Python 2.7](http://python.org/). You want both the 32- and the 64-bit version, with the 32-bit version installed in `C:\Program Files (x86)` and 64-bit one installed in `C:\Program Files`.
+- Clone `frida-build-env`:
+    $ git clone git://github.com/frida/frida-build-env.git
+    $ cd frida-build-env
+    $ git submodule init
+    $ git submodule update
+- Open frida.sln and build it.
