@@ -109,3 +109,9 @@ autoCRLF = false
 ```bash
     $ makedist.py
 ```
+- Transfer the resulting toolchain and SDK to a web server somewhere:
+```bash
+    $ scp toolchain-windows-*.exe your@own.server:
+    $ scp sdk-windows-*.exe your@own.server:
+```
+- Now you can clone `frida-build-env` like above and adjust the URLs in `windows-toolchain.txt` and `windows-sdk.txt` before opening `frida.sln`.
