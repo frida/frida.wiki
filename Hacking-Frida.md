@@ -11,7 +11,7 @@ Frida's build system tries to keep you sane by making use of a prebuilt toolchai
 ### Linux
 
 - Make sure you have a:
-  - x86 64-bit system (Frida's Linux backend is not yet ported to 32-bit).
+  - Modern x86 64-bit system (Frida's Linux backend is not yet ported to 32-bit).
   - Compiler:
 ```bash
     $ sudo apt-get install build-essential
