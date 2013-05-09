@@ -78,13 +78,13 @@ This should not be necessary unless you're porting Frida to a new platform. The 
 
 - Prepare your system
   - Make sure that Visual Studio 2010 is installed.
-  - Install [hsbuild-0.2.msi](http://launchpad.net/hsbuild/trunk/0.2/+download/hsbuild-0.2.msi). You also need [Git](http://msysgit.github.com/) and [Perl](http://www.activestate.com/activeperl/) installed (`perl` should be in your PATH). For packaging you will also need [7-Zip](http://www.7-zip.org/) to be in your PATH.
-  - Ensure that your Git configuration at C:\Program Files (x86)\Git\etc\gitconfig (or similar) has the following in its "core" section:
+  - Install [hsbuild-0.2.msi](http://launchpad.net/hsbuild/trunk/0.2/+download/hsbuild-0.2.msi). You need [Git](http://msysgit.github.com/) and [Perl](http://www.activestate.com/activeperl/) installed, and `perl` should be in your PATH. For packaging you will also need [7-Zip](http://www.7-zip.org/) to be in your PATH.
+  - Ensure that your Git configuration at `C:\Program Files (x86)\Git\etc\gitconfig` (or similar) has the following in its `core` section:
 ```
 autoCRLF = false
 ```
-  - Also ensure that your environment does not have a CC environment variable defined (might have happened if you installed `msys` or `cygwin`).
-  - Use bazaar to check out our slightly modified HSBuild:
+  - Also ensure that your environment does not have a `CC` environment variable defined (might have happened if you installed `msys` or `cygwin`).
+  - Use [bazaar](http://bazaar.canonical.com/) to check out our slightly modified HSBuild:
 ```bash
     $ bzr branch lp:~oleavr/hsbuild/tweaks hsbuild
 ```
