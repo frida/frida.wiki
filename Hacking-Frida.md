@@ -25,7 +25,7 @@ Frida's build system tries to keep you sane by making use of a prebuilt toolchai
 
 ### Mac
 
-- Make sure that the latest Xcode (with command-line tools) is installed.
+- Make sure you have the latest Xcode with command-line tools installed.
 - Clone `frida-build-env` and build it:
 ```bash
     $ git clone git://github.com/frida/frida-build-env.git
@@ -36,7 +36,7 @@ Frida's build system tries to keep you sane by making use of a prebuilt toolchai
 ### Windows
 
 - Make sure you have:
-  - A 64-bit version of Windows (32-bit will work but may require some fiddling)
+  - 64-bit version of Windows (32-bit will work but may require some fiddling)
   - Visual Studio 2010
   - [Git](http://msysgit.github.com/)
   - [Python 2.7](http://python.org/). You want both the 32- and the 64-bit version, with the 32-bit version installed in `C:\Program Files (x86)` and 64-bit one installed in `C:\Program Files`.
