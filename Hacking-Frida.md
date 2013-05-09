@@ -93,7 +93,7 @@ autoCRLF = false
   - As Administrator, run `deploy.bat`, which will update the system-wide HSBuild installation.
   - Download [Frida.props](http://dl.dropbox.com/u/169648/frida/Frida.props) and put it alongside HSBuild's .targets/.props files, typically something like `C:\Program Files (x86)\MSBuild\HSBuild`.
 - Build it
-  - Download [frida.modules](http://dl.dropbox.com/u/169648/frida/frida.modules) and put it in a (preferably) empty directory somewhere.
+  - Download [frida.modules](http://dl.dropbox.com/u/169648/frida/frida.modules) and put it in a (preferably empty) directory somewhere.
   - Open `cmd.exe` and navigate to that directory.
   - Start the build process:
 ```bash
