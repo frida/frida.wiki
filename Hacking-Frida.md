@@ -56,7 +56,7 @@ This should not be necessary unless you're porting Frida to a new platform. The 
 
 ### UNIX
 
-- Make sure that your system has the following goodies:
+- Make sure your system has the following goodies:
 ```bash
     $ sudo apt-get install build-essential gcc git sudo flex bison libglib2.0-dev
 ```
