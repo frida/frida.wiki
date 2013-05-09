@@ -69,8 +69,8 @@ This should not be necessary unless you're porting Frida to a new platform. The 
 ```
 - Transfer the resulting toolchain and SDK to a web server somewhere:
 ```bash
-    $ scp build/toolchain*.tar.bz2 your@own.server:
-    $ echo build/sdk-linux*.tar.bz2 your@own.server:
+    $ scp build/toolchain-linux-*.tar.bz2 your@own.server:
+    $ scp build/sdk-linux-*.tar.bz2 your@own.server:
 ```
 - Now you can clone `frida-build-env` like above and adjust the URLs in `setup-env.sh` (look for `download_command`) before running `make`.
 
