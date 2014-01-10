@@ -39,7 +39,7 @@ Frida's build system tries to keep you sane by making use of a prebuilt toolchai
   - 64-bit version of Windows (32-bit will work but may require some fiddling)
   - Visual Studio 2010
   - [Git](http://msysgit.github.com/)
-  - [Python 2.7](http://python.org/). You want both the 32- and the 64-bit version, with the 32-bit version installed in `C:\Program Files (x86)` and 64-bit one installed in `C:\Program Files`.
+  - [Python 2.7 and 3.3](http://python.org/). You want both the 32- and the 64-bit version of each, with the 32-bit versions installed in `C:\Program Files (x86)` and 64-bit ones installed in `C:\Program Files`.
 - Clone `frida-build-env`:
 ```bash
     $ git clone git://github.com/frida/frida-build-env.git
