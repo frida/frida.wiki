@@ -1,1 +1,1 @@
-Welcome to the frida wiki!
+Welcome to the Frida wiki!
