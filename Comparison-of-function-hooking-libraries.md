@@ -21,4 +21,4 @@
 | Tiny functions (code caves) |      ✓      |        ✗       |        ✗       |      ✗      |      ✗       |
 | Rollback                    |      ✓      |        ✗       |        ✗       |      ✓      |      ✓       |
 
-¹ This means for example detecting that an instruction further downstream jumps back up, and taking care to not overwrite beyond that point. Another example is to avoid overwriting beyond `CALL` instructions as another thread might have its return address on its stack and will return there later.
+¹ This means for example detecting that an instruction further downstream jumps back up, and taking care not to overwrite beyond that point. Another example is to avoid overwriting beyond `CALL` instructions as another thread might have its return address on its stack and will return there later.
