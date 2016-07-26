@@ -1,1 +1,1 @@
-Welcome to the frida-build-env wiki!
+Welcome to the frida wiki!
