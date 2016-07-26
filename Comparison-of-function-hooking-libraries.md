@@ -17,7 +17,7 @@
 | Instruction-level probes              |      ✅      |        ❌       |        ❌       |      ❌      |      ❌      |      ❌      |      ❌       |
 | Zero-knowledge before/after hooks²    |      ✅      |        ❌       |        ❌       |      ❌      |      ✅      |      ❌      |      ❌       |
 | Transactional (batching)              |      ✅      |        ❌       |        ✅       |      ✅      |      ✅      |      ❌      |      ✅       |
-| Intelligent relocation³               |      ✅      |        ❌       |        ❌       |      ❌      |      ❌      |      ❌      |      ❌       |
+| Intelligent relocation³               |      ✅      |        ❌       |        ✅       |      ❌      |      ❌      |      ❌      |      ❌       |
 | Tiny functions (code caves)           |      ✅      |        ❌       |        ❌       |      ❌      |      ❌      |      ❌      |      ❌       |
 | Rollback                              |      ✅      |        ❌       |        ❌       |      ✅      |      ✅      |      ✅      |      ✅       |
 
