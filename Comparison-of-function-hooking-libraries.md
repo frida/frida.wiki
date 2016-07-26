@@ -19,3 +19,4 @@
 | Transactional (batching)    |      ✓      |        ✗       |        ✓       |      ✗      |      ✓       |
 | Intelligent relocation      |      ✓      |        ✗       |        ✗       |      ✗      |      ✗       |
 | Tiny functions (code caves) |      ✓      |        ✗       |        ✗       |      ✗      |      ✗       |
+| Rollback                    |      ✓      |        ✗       |        ✗       |      ✓      |      ✓       |
