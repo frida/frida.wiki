@@ -1,7 +1,7 @@
 |                             |    Frida    | CydiaSubstrate |   Substitute   |  Detours  |  Deviare  |   EasyHook  |   diStormX   |
 |----------------------------:|:-----------:|:--------------:|:--------------:|:-----------:|:-----------:|:-----------:|:------------:|
 | Open Source                 |      ✅      |        ❌       |        ✅       |      ❌      |      ✅      |      ✅      |      ✅       |
-| Allows commercial use¹      |      ✅      |        ✅       |        ✅       |      ❌      |      ❌      |      ✅      |      ✅       |
+| Allows use in closed-source software¹      |      ✅      |        ✅       |        ✅       |      ❌      |      ❌      |      ✅      |      ✅       |
 | Windows                     |      ✅      |        ❌       |        ❌       |      ✅      |      ✅      |      ✅      |      ✅       |
 | Mac                         |      ✅      |        ❌       |        ✅       |      ❌      |      ❌      |      ❌      |      ❌       |
 | Linux                       |      ✅      |        ❌       |        ❌       |      ❌      |      ❌      |      ❌      |      ❌       |
