@@ -1,26 +1,25 @@
-|                             |    Frida    | CydiaSubstrate |   Substitute   |  Detours  |  Deviare  |   EasyHook  |   diStormX   |
-|----------------------------:|:-----------:|:--------------:|:--------------:|:-----------:|:-----------:|:-----------:|:------------:|
-| Open Source                 |      ✅      |        ❌       |        ✅       |      ❌      |      ✅      |      ✅      |      ✅       |
-| Allows use in closed-source software¹      |      ✅      |        ✅       |        ✅       |      ❌      |      ❌      |      ✅      |      ✅       |
-| Windows                     |      ✅      |        ❌       |        ❌       |      ✅      |      ✅      |      ✅      |      ✅       |
-| Mac                         |      ✅      |        ❌       |        ✅       |      ❌      |      ❌      |      ❌      |      ❌       |
-| Linux                       |      ✅      |        ❌       |        ❌       |      ❌      |      ❌      |      ❌      |      ❌       |
-| iOS                         |      ✅      |        ✅       |        ✅       |      ❌      |      ❌      |      ❌      |      ❌       |
-| Android                     |      ✅      |        ✅       |        ❌       |      ❌      |      ❌      |      ❌      |      ❌       |
-| QNX                         |      ✅      |        ❌       |        ❌       |      ❌      |      ❌      |      ❌      |      ❌       |
-| x86-32                      |      ✅      |        ✅       |        ✅       |      ✅      |      ✅      |      ✅      |      ✅       |
-| x86-64                      |      ✅      |        ❌       |        ✅       |      ✅      |      ✅      |      ✅      |      ✅       |
-| arm                         |      ✅      |        ✅       |        ✅       |      ❌      |      ❌      |      ❌      |      ❌       |
-| arm64                       |      ✅      |        ✅       |        ✅       |      ❌      |      ❌      |      ❌      |      ❌       |
-| MIPS                        |      ✅      |        ❌       |        ❌       |      ❌      |      ❌      |      ❌      |      ❌       |
-| Language bindings           |      ✅      |        ❌       |        ❌       |      ❌      |      ✅      |      ❌      |      ❌       |
-| Instruction-level probes    |      ✅      |        ❌       |        ❌       |      ❌      |      ❌      |      ❌      |      ❌       |
-| Calling convention agnostic |      ✅      |        ❌       |        ❌       |      ❌      |      ✅      |      ❌      |      ❌       |
-| Before/after hooks          |      ✅      |        ❌       |        ❌       |      ❌      |      ✅      |      ❌      |      ❌       |
-| Transactional (batching)    |      ✅      |        ❌       |        ✅       |      ✅      |      ✅      |      ❌      |      ✅       |
-| Intelligent relocation²     |      ✅      |        ❌       |        ❌       |      ❌      |      ❌      |      ❌      |      ❌       |
-| Tiny functions (code caves) |      ✅      |        ❌       |        ❌       |      ❌      |      ❌      |      ❌      |      ❌       |
-| Rollback                    |      ✅      |        ❌       |        ❌       |      ✅      |      ✅      |      ✅      |      ✅       |
+|                                       |    Frida    | CydiaSubstrate |   Substitute   |  Detours  |  Deviare  |   EasyHook  |   diStormX   |
+|--------------------------------------:|:-----------:|:--------------:|:--------------:|:-----------:|:-----------:|:-----------:|:------------:|
+| Open Source                           |      ✅      |        ❌       |        ✅       |      ❌      |      ✅      |      ✅      |      ✅       |
+| Allows use in closed-source software¹ |      ✅      |        ✅       |        ✅       |      ❌      |      ❌      |      ✅      |      ✅       |
+| Windows                               |      ✅      |        ❌       |        ❌       |      ✅      |      ✅      |      ✅      |      ✅       |
+| Mac                                   |      ✅      |        ❌       |        ✅       |      ❌      |      ❌      |      ❌      |      ❌       |
+| Linux                                 |      ✅      |        ❌       |        ❌       |      ❌      |      ❌      |      ❌      |      ❌       |
+| iOS                                   |      ✅      |        ✅       |        ✅       |      ❌      |      ❌      |      ❌      |      ❌       |
+| Android                               |      ✅      |        ✅       |        ❌       |      ❌      |      ❌      |      ❌      |      ❌       |
+| QNX                                   |      ✅      |        ❌       |        ❌       |      ❌      |      ❌      |      ❌      |      ❌       |
+| x86-32                                |      ✅      |        ✅       |        ✅       |      ✅      |      ✅      |      ✅      |      ✅       |
+| x86-64                                |      ✅      |        ❌       |        ✅       |      ✅      |      ✅      |      ✅      |      ✅       |
+| arm                                   |      ✅      |        ✅       |        ✅       |      ❌      |      ❌      |      ❌      |      ❌       |
+| arm64                                 |      ✅      |        ✅       |        ✅       |      ❌      |      ❌      |      ❌      |      ❌       |
+| MIPS                                  |      ✅      |        ❌       |        ❌       |      ❌      |      ❌      |      ❌      |      ❌       |
+| Language bindings                     |      ✅      |        ❌       |        ❌       |      ❌      |      ✅      |      ❌      |      ❌       |
+| Instruction-level probes              |      ✅      |        ❌       |        ❌       |      ❌      |      ❌      |      ❌      |      ❌       |
+| Zero-knowledge before/after hooks     |      ✅      |        ❌       |        ❌       |      ❌      |      ✅      |      ❌      |      ❌       |
+| Transactional (batching)              |      ✅      |        ❌       |        ✅       |      ✅      |      ✅      |      ❌      |      ✅       |
+| Intelligent relocation²               |      ✅      |        ❌       |        ❌       |      ❌      |      ❌      |      ❌      |      ❌       |
+| Tiny functions (code caves)           |      ✅      |        ❌       |        ❌       |      ❌      |      ❌      |      ❌      |      ❌       |
+| Rollback                              |      ✅      |        ❌       |        ❌       |      ✅      |      ✅      |      ✅      |      ✅       |
 
 ¹ Without paying for a commercial license.
 
